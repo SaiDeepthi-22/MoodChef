@@ -13,6 +13,24 @@ def get_db_connection():
     conn.row_factory = sqlite3.Row
     return conn
 # -------- ROUTES --------
+def init_db():
+    conn = get_db_connection()
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE,
+            password TEXT NOT NULL,
+            first_name TEXT,
+            last_name TEXT,
+            date_of_birth TEXT,
+            registration_date TEXT DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+    conn.commit()
+    conn.close()
+
+init_db()
 @app.route('/')
 def index():
     return redirect(url_for('login'))
