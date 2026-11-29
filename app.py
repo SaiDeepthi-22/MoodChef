@@ -5,6 +5,13 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-key-change-me')
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATABASE = os.path.join(BASE_DIR, 'users.db')
+
+def get_db_connection():
+    conn = sqlite3.connect(DATABASE)
+    conn.row_factory = sqlite3.Row
+    return conn
 # -------- ROUTES --------
 @app.route('/')
 def index():
@@ -23,7 +30,7 @@ def signup():
         last_name = ''
         date_of_birth = ''
 
-        conn = sqlite3.connect('users.db')
+        conn = get_db_connection()
         c = conn.cursor()
         try:
             c.execute("""
@@ -47,8 +54,7 @@ def login():
         email = request.form['email']
         password = request.form['password']
 
-        conn = sqlite3.connect('users.db')
-        conn.row_factory = sqlite3.Row
+        conn = get_db_connection()
         c = conn.cursor()
         c.execute("SELECT * FROM users WHERE email = ?", (email,))
         user = c.fetchone()
