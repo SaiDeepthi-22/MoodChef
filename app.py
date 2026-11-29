@@ -1,10 +1,10 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 import sqlite3
+import os
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
-app.secret_key = 'your_secret_key'  # Needed for session management!
-
+app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-key-change-me')
 # -------- ROUTES --------
 @app.route('/')
 def index():
