@@ -1,6 +1,5 @@
 # MoodChef — Mood-Based Smart Recipe Recommender With Cooking Assistance
 
-> *"Your mood decides the menu."*
 
 **MoodChef** is an AI-powered web application that understands how you feel and recommends the perfect recipe for your mood — then guides you through cooking it, step by step, with voice assistance.
 
